@@ -1,0 +1,39 @@
+Pre-requisites:
+VirtualBox
+ - default NAT 
+ - 9GB RAM
+ - 3 cores
+Ubuntu Linux (update and upgrade)
+
+
+
+IP Address: 
+inet 10.0.2.15/24
+
+
+Methodology:
+1. Install and setup ubuntu OS, which includes updates and upgrades
+2. Configure laptop server to keep on running even laptop lid is closed.
+	Commands:
+	 $ sudo nano /etc/systemd/logind.conf
+	  >> if done: ctrl + x, y, hit "Enter"
+	 $ sudo reboot  
+
+	Change the following(remove pound(#) sign):
+	 *HandleLidSwitch=ignore
+	 *HandleLidSwitchExternalPower=ignore
+	 *HandleLidSwitchDocked=ignore
+	 *LidSwitchIgnoreInhibited=no
+
+
+3. Installing openssh-server
+	Commands: 
+	 $ sudo apt install openssh-server -y
+	 $ sudo apt update
+	 $ sudo systemctl status ssh (to know if ssh is inactive or not found)
+	 $ sudo systemctl enable --now ssh
+	 $ ssh -v (to see version)
+
+
+
+Assign static IP Address to the server
