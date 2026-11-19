@@ -1,0 +1,86 @@
+Pre-requisites Setups:
+/VirtualBox
+ Network Adapter: --- we are gonna be using 'NatNetwork' with Port Forwarding.
+
+	NatNetwork - 192.168.56.0/24, Enabled DHCP
+	PortForwarding:
+		Name: SSH
+		Protocol: TCP
+		Host IP: 127.0.0.1
+		Host Port: 2222
+		Guest IP: 192.168.56.4
+		Guest Port: 22
+	
+	
+ - 9GB RAM
+ - 3 cores
+Ubuntu Linux (update and upgrade)
+
+
+
+IP Address: 
+inet 10.0.2.15/24
+
+
+Methodology:
+1. Install and setup ubuntu OS, which includes updates and upgrades
+2. Configure laptop server to keep on running even laptop lid is closed.
+	Commands:
+	 $ sudo nano /etc/systemd/logind.conf
+	  >> if done: ctrl + x, y, hit "Enter"
+	 $ sudo reboot  
+
+	Change the following(remove pound(#) sign):
+	 *HandleLidSwitch=ignore
+	 *HandleLidSwitchExternalPower=ignore
+	 *HandleLidSwitchDocked=ignore
+	 *LidSwitchIgnoreInhibited=no
+
+
+3. Installing openssh-server
+	Syntax: 
+	 $ sudo apt install openssh-server -y
+	 $ sudo apt update
+	 $ sudo systemctl status ssh (to know if ssh is inactive or not found)
+	 $ sudo systemctl enable --now ssh
+	 $ ssh -v (to see version)
+
+4. Install curl. So that we can install CasaOS application server.
+	Syntax:
+	$ sudo apt curl
+2
+5. Assign static IP Address to the server --- in this case, we'll use:
+	Ubuntu VM Static IP -- 192.168.56.4/24
+	Default Gateway -- 192.168.56.1
+	Primary DNS: 192.168.20.1 --- our physical
+	Alternative DNS: 8.8.8.8 --- google.com
+
+6. Run main host cmd and type >ssh -p 2222 administrator@127.0.0.1 --- <user@ip address>
+
+7. Run CasaOS Server IP to browser and create account.
+
+8. Install application softwares and explore each features.
+
+to be continued....
+
+[WINDOWS ACTIVE DIRECTORY]
+Public IP: 209.50.56.6
+IP Address: 192.168.56.6 
+Forest Domain: cso.corp
+
+
+Windows Server 2022
+	1. Creation of simple organization using Group Policy Management.
+
+
+[END HOST DEVICES]
+Windows Client 1
+	Configurations:
+	1. Creation of new windows account.
+	
+	
+
+
+
+
+
