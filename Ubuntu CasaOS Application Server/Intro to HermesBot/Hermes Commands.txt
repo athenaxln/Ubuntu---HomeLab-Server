@@ -1,0 +1,8 @@
+[Re-run Bot]
+
+cd /Users/administrator/Downloads/market-watch-bot
+source .venv/bin/activate
+python run.py
+
+[Stopped Bot]
+Control + C
