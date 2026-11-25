@@ -1,0 +1,6 @@
+router bgp 65400
+neighbor 20.20.20.254 remote-as 101
+network 172.16.1.0 255.255.255.0
+network 1.1.1.0 255.255.255.252
+network 2.2.2.0 255.255.255.252
+
