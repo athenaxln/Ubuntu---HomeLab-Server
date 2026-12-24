@@ -1,3 +1,6 @@
+Year: 2026
+Documented, Designed and Implemented by: Nicole Athena Belen
+
 This repository is only meant for documentation of my practice home laboratories.... ...hmm welp, I've decided not to make this homelab solely for UBUNTU LOL...
 
 I'm going to use this for my upcoming homelabs so stay tunedd...
